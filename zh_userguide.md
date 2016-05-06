@@ -82,7 +82,7 @@ Motan推荐使用spring配置rpc服务，目前Motan扩展了6个自定义Spring
 每种标签的详细含义请参考后文[配置说明](#config)部分。全部参数清单请参考[配置清单](zh_configuration)。
 
 # 使用Motan
-Motan主要使用Spring进行配置，业务代码无需修改。关于在项目中使用Motan框架的具体步骤，请参考：[快速入门](quickstart)。
+Motan主要使用Spring进行配置，业务代码无需修改。关于在项目中使用Motan框架的具体步骤，请参考：[快速入门](zh_quickstart)。
 
 在使用Motan框架时，除了配置之外还需要注意工程依赖及Motan框架本身的异常处理。
 
@@ -349,15 +349,13 @@ motan:referer中的basicService属性用来标识引用哪个motan:basicReferer�
 
 # 运维及监控
 ## 优雅的停止服务
-Motan支持在Consul集群环境下优雅的关闭节点，当需要关闭或重启节点时，可以先将待上线节点从集群中摘除，避免直接关闭影响正常请求。
+Motan支持在Consul、ZooKeeper集群环境下优雅的关闭节点，当需要关闭或重启节点时，可以先将待上线节点从集群中摘除，避免直接关闭影响正常请求。
 
 待关闭节点需要调用以下代码，建议通过servlet或业务的管理模块进行该调用。
 
 ```java
-MotanSwitcherUtil.setSwitcher(ConsulConstants.NAMING_PROCESS_HEARTBEAT_SWITCHER, false)
+MotanSwitcherUtil.setSwitcherValue(MotanConstants.REGISTRY_HEARTBEAT_SWITCHER, true)
 ```
-
-> 注意：Zookeeper模块此功能正在开发。
 
 ## 管理后台
 管理后台主要包括RPC服务查询、流量切换、Motan指令设置等功能，需使用ZooKeeper作为注册中心
